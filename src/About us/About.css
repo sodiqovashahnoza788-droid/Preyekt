@@ -1,0 +1,103 @@
+.about {
+  background: linear-gradient(90deg, #2b0f07, #3a1409);
+  padding: 80px 0;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  width: 1280px;
+  height: 665px;
+}
+
+.about-container {
+  width: 90%;
+  max-width: 1300px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.about-left {
+  flex: 1;
+}
+
+.about-left h1 {
+  font-size: 64px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.about-text {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #d6d6d6;
+  margin-bottom: 30px;
+  max-width: 600px;
+}
+
+.bottom-text {
+  margin-top: 30px;
+}
+
+.pizza-row {
+  display: flex;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.pizza-row img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+
+.about-right {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-pizza {
+  width: 500px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+.decor-fries {
+  position: absolute;
+  bottom: -30px;
+  left: 50px;
+  width: 120px;
+}
+
+.decor-slice {
+  position: absolute;
+  top: -30px;
+  right: 30px;
+  width: 100px;
+}
+
+@media (max-width: 992px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .pizza-row {
+    justify-content: center;
+  }
+
+  .about-left h1 {
+    font-size: 42px;
+  }
+
+  .main-pizza {
+    width: 100%;
+    max-width: 400px;
+  }
+}
