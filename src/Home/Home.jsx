@@ -6,13 +6,14 @@ const Home = () => {
   return (
     <div className="hero">
       <header className="navbar">
-        <h2 className="logo">pizzashop</h2>
-
-        <NavLink to="/">Home</NavLink>
-        <NavLink to="/menu">Menu</NavLink>
-        <NavLink to="/about">About</NavLink>
-        <NavLink to="/events">Events</NavLink>
-        <NavLink to="/log">log</NavLink>
+       <h2 className="logo">pizzashop</h2>
+       
+               <NavLink to="/">Home</NavLink>
+               <NavLink to="/menu">Menu</NavLink>
+               <NavLink to="/about">About</NavLink>
+               <NavLink to="/events">Events</NavLink>
+               <NavLink to="/log">Log</NavLink>
+               <NavLink to={"/card"}>Card</NavLink>
       </header>
 
       <div className="hero-content">
@@ -30,7 +31,7 @@ const Home = () => {
           <h3>Cooking process:</h3>
 
           <div className="video-box">
-            <img src="./1.png" alt="play" className="play" />
+            <a href="https://youtu.be/_uD90rs0dIs?si=ZuzOhr1Mydjoyeya"><img src="./2.png" alt="" /></a>
           </div>
         </div>
 

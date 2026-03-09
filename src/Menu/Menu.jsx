@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { NavLink } from "react-router-dom";
 import "./Menu.css";
 
 const pizzasData = [
@@ -18,74 +19,76 @@ const Menu = () => {
       prev.map((item) =>
         item.id === id
           ? {
-            ...item,
-            quantity:
-              type === "increase"
-                ? item.quantity + 1
-                : item.quantity > 0
+              ...item,
+              quantity:
+                type === "increase"
+                  ? item.quantity + 1
+                  : item.quantity > 0
                   ? item.quantity - 1
                   : 0,
-          }
+            }
           : item
       )
     );
   };
 
   return (
-    <section className="menu-section">
-      
+    <>
+      {/* NAVBAR */}
+      <div className="navbar">
+        <h2 className="logo">pizzashop</h2>
 
-      <h2 className="menu-title">Menu</h2>
-   
-
-        <div className="category-buttons">
-          <button className="cat active">Show All</button>
-          <button className="cat">Meat</button>
-          <button className="cat">Vegetarian</button>
-          <button className="cat">Sea products</button>
-          <button className="cat">Mushroom</button>
-        </div>
-
-
-      <div className="pizza-grid">
-        {cart.map((pizza) => (
-          <div className="card" key={pizza.id}>
-            <img
-              src={pizza.img}
-              alt={pizza.name}
-              className="pizza-img"
-            />
-
-            <h3>{pizza.name}</h3>
-
-            <p className="desc">
-              Filling: onion, tomato, mushrooms, cheese...
-            </p>
-
-            <div className="price-box">
-              <span className="price">
-                ${(pizza.price * (pizza.quantity || 1)).toFixed(2)}
-              </span>
-
-              <div className="counter">
-                <button onClick={() => changeQuantity(pizza.id, "decrease")}>
-                  -
-                </button>
-
-                <span>{pizza.quantity}</span>
-
-                <button onClick={() => changeQuantity(pizza.id, "increase")}>
-                  +
-                </button>
-              </div>
-            </div>
-
-            <button className="order-btn">Order Now</button>
-          </div>
-        ))}
+        <NavLink to="/">Home</NavLink>
+        <NavLink to="/menu">Menu</NavLink>
+        <NavLink to="/about">About</NavLink>
+        <NavLink to="/events">Events</NavLink>
+        <NavLink to="/log">Log</NavLink>
+        <NavLink to="/card">Card</NavLink>
       </div>
-    </section>
-    
+
+      {/* MENU SECTION */}
+      <section className="menu-section">
+        <h2 className="menu-title">Menu</h2>
+
+        <div className="pizza-grid">
+          {cart.map((pizza) => (
+            <div className="card" key={pizza.id}>
+              <img
+                src={pizza.img}
+                alt={pizza.name}
+                className="pizza-img"
+              />
+
+              <h3>{pizza.name}</h3>
+
+              <p className="desc">
+                Filling: onion, tomato, mushrooms, cheese...
+              </p>
+
+              <div className="price-box">
+                <span className="price">
+                  ${(pizza.price * (pizza.quantity || 1)).toFixed(2)}
+                </span>
+
+                <div className="counter">
+                  <button onClick={() => changeQuantity(pizza.id, "decrease")}>
+                    -
+                  </button>
+
+                  <span>{pizza.quantity}</span>
+
+                  <button onClick={() => changeQuantity(pizza.id, "increase")}>
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <button className="order-btn">Order Now</button>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
   );
 };
 

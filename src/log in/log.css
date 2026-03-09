@@ -145,3 +145,32 @@
     padding: 40px 0;
   }
 }
+/* AUTH sahifasiga navbar */
+.auth-navbar {
+  display: flex;
+  align-items: center;
+  padding: 20px 60px;
+  background: #2b0f07;
+  color: white;
+}
+
+.auth-navbar .logo {
+  color: orange;
+  font-size: 28px;
+}
+
+.auth-navbar nav a {
+  margin: 0 20px;
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.auth-navbar nav a:hover {
+  color: orange;
+}
+
+.auth-navbar nav a.active {
+  color: rgb(255, 255, 255);
+} 
